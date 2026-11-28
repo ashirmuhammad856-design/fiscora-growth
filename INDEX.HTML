@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c35">
+<title>Fiscora Growth | Business Community</title>
+<style>
+:root{
+  --navy:#101c35;--navy2:#172746;--green:#167b68;--mint:#62d6b5;
+  --bg:#f4f7fb;--surface:#fff;--ink:#17233b;--muted:#667085;
+  --line:#e2e8f0;--soft:#eaf5f1;--shadow:0 8px 28px rgba(16,28,53,.07);
+  --radius:16px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff18}
+.nav{max-width:1240px;margin:auto;padding:13px 22px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;white-space:nowrap}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--mint),#16836d);display:grid;place-items:center;color:var(--navy);font-weight:900}
+.navlinks{display:flex;align-items:center;gap:17px;margin-left:auto}
+.navlinks a{font-size:13px;color:#e2eaf4;font-weight:650}
+.navlinks a:hover{color:var(--mint)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--green);color:#fff;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn:hover{filter:brightness(.95)}
+.btn.light{background:#eaf0f5;color:var(--ink)}
+.btn.mint{background:var(--mint);color:var(--navy)}
+.btn.outline{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.small{padding:7px 10px;font-size:13px}
+.menu-toggle{display:none;background:#ffffff18;color:white;border:1px solid #ffffff30;border-radius:9px;padding:8px 11px}
+.hero{background:radial-gradient(circle at 85% 20%,#2b7568 0,transparent 35%),linear-gradient(120deg,#101c35,#1c3652);color:#fff}
+.hero-inner{max-width:1240px;margin:auto;padding:64px 22px 58px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#a8f0d9;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-1.8px;margin:15px 0;max-width:720px}
+.hero p{color:#d3deeb;max-width:650px;font-size:17px;margin:0 0 24px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-note{border:1px solid #ffffff25;background:#ffffff0d;border-radius:20px;padding:22px;backdrop-filter:blur(8px)}
+.hero-note h3{margin:0 0 14px;font-size:16px}
+.value-row{display:flex;gap:12px;align-items:flex-start;margin:13px 0;color:#e4edf5;font-size:13px}
+.value-icon{width:30px;height:30px;flex:none;border-radius:9px;background:#62d6b522;color:var(--mint);display:grid;place-items:center;font-weight:900}
+.container{max-width:1240px;margin:auto;padding:28px 22px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:16px}
+.section-heading h2{margin:0;font-size:23px;letter-spacing:-.5px}
+.section-heading p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr) 270px;gap:20px;align-items:start}
+.panel,.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel{padding:17px;margin-bottom:16px}
+.panel-title{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:800;margin:0 0 12px}
+.side-link{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:14px;font-weight:650;color:#344054;margin:2px 0}
+.side-link:hover,.side-link.active{background:var(--soft);color:var(--green)}
+.side-ico{width:23px;text-align:center}
+.category-list{display:grid;gap:4px}
+.category-list button{border:0;background:transparent;text-align:left;padding:8px 9px;border-radius:9px;color:#475467;font-size:13px}
+.category-list button:hover,.category-list button.active{background:var(--soft);color:var(--green);font-weight:750}
+.composer{padding:18px;margin-bottom:17px}
+.composer-top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#d9f1e8;color:#14604f;display:grid;place-items:center;font-weight:850;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.composer textarea{width:100%;min-height:92px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:13px;outline:none}
+.composer textarea:focus,.field:focus{border-color:#62b9a3;box-shadow:0 0 0 3px #62d6b522}
+.composer-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.field{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);outline:none}
+.field.compact{width:auto;min-width:145px}
+.feed-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.feed-toolbar input{max-width:330px}
+.post{padding:18px;margin-bottom:14px}
+.post-head{display:flex;align-items:center;gap:10px}
+.post-author{font-weight:800;font-size:14px}
+.post-sub{font-size:12px;color:var(--muted)}
+.post-tag{margin-left:auto;background:var(--soft);color:#17634f;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:800}
+.post-type{font-size:11px;color:#667085;margin-top:2px}
+.post-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:15px 0;color:#344054}
+.post-actions{display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.action{border:0;background:#f2f5f8;color:#475467;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700}
+.action:hover{background:var(--soft);color:var(--green)}
+.comment-area{margin-top:13px;padding-top:10px;border-top:1px solid var(--line)}
+.comment{font-size:13px;padding:8px 0;border-bottom:1px solid #f0f2f5}
+.comment strong{color:#344054}
+.comment-form{display:flex;gap:7px;margin-top:10px}
+.comment-form input{flex:1;min-width:0}
+.empty{padding:28px;text-align:center;color:var(--muted);background:#fafbfd;border:1px dashed var(--line);border-radius:12px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#ffffff12;border:1px solid #ffffff22;padding:12px;border-radius:12px}
+.stat strong{display:block;font-size:20px;color:#fff}
+.stat span{font-size:11px;color:#cbd8e6}
+.insight-card{padding:16px;margin-bottom:12px}
+.insight-card .label{font-size:11px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.7px}
+.insight-card h3{font-size:16px;line-height:1.3;margin:7px 0}
+.insight-card p{font-size:13px;color:var(--muted);margin:0 0 10px}
+.resource{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.resource:last-child{border:0}
+.resource-icon{width:32px;height:36px;background:#f0f5f4;border-radius:8px;display:grid;place-items:center}
+.notice{font-size:12px;color:#775b18;background:#fff8e7;border:1px solid #f1dfac;border-radius:10px;padding:11px;margin-top:12px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.profile-grid label{font-size:12px;font-weight:750;color:#475467}
+.profile-grid label input,.profile-grid label select{margin-top:5px}
+.footer{background:var(--navy);color:#d5dfeb;margin-top:35px;padding:30px 22px}
+.footer-inner{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer strong{color:var(--mint)}
+.modal-backdrop{position:fixed;inset:0;background:#101c3588;display:none;place-items:center;padding:18px;z-index:50}
+.modal-backdrop.show{display:grid}
+.modal{background:white;border-radius:18px;padding:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal-head h2{margin:0}
+.close{border:0;background:#edf1f5;border-radius:8px;padding:7px 10px}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14233d;color:white;padding:11px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:80;display:none;font-size:13px}
+.toast.show{display:block}
+@media(max-width:1000px){.layout{grid-template-columns:200px minmax(0,1fr)}.right-col{display:none}.hero-inner{grid-template-columns:1fr .7fr}}
+@media(max-width:720px){
+ .nav{padding:11px 15px;flex-wrap:wrap}.menu-toggle{display:block;margin-left:auto}.navlinks{display:none;order:3;width:100%;margin:0;flex-wrap:wrap;padding:8px 0}.navlinks.open{display:flex}.nav-actions{margin-left:0}
+ .hero-inner{grid-template-columns:1fr;padding:46px 18px}.hero-note{display:none}.container{padding:22px 14px}
+ .layout{grid-template-columns:1fr}.left-col{display:none}.right-col{display:block}.section-heading{align-items:flex-start}
+}
+@media(max-width:460px){.nav-actions .btn{padding:8px 10px;font-size:12px}.brand{font-size:17px}.profile-grid{grid-template-columns:1fr}.post{padding:14px}.composer{padding:14px}.stat-grid{gap:6px}.stat{padding:9px}.stat strong{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav">
+    <a class="brand" href="#home"><span class="brand-mark">FG</span><span>Fiscora Growth</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <div class="navlinks" id="navLinks">
+      <a href="#home">Home</a><a href="#community">Community</a><a href="#insights">Founder Insights</a><a href="#resources">Resources</a><a href="#profile">Profile</a>
+    </div>
+    <div class="nav-actions">
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">● Business community • Pakistan and beyond</span>
+      <h1>Share ideas.<br>Ask questions.<br><span style="color:var(--mint)">Grow together.</span></h1>
+      <p>Fiscora Growth is a place for people to exchange business ideas, discuss real challenges, share experience and build useful connections. Everyone has something to contribute.</p>
+      <div class="hero-actions">
+        <a class="btn mint" href="#community">Explore Community →</a>
+        <a class="btn" href="#profile">Create Your Profile</a>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><strong>Ideas</strong><span>Share what you think</span></div>
+        <div class="stat"><strong>Discuss</strong><span>Learn from each other</span></div>
+        <div class="stat"><strong>Connect</strong><span>Meet collaborators</span></div>
+      </div>
+    </div>
+    <aside class="hero-note">
+      <h3>What can you do here?</h3>
+      <div class="value-row"><span class="value-icon">✦</span><span><b>Share an idea</b><br>Post a business thought or opportunity.</span></div>
+      <div class="value-row"><span class="value-icon">?</span><span><b>Ask the community</b><br>Get opinions and practical suggestions.</span></div>
+      <div class="value-row"><span class="value-icon">↗</span><span><b>Build connections</b><br>Find people with shared interests.</span></div>
+      <div class="value-row"><span class="value-icon">▤</span><span><b>Read founder insights</b><br>Explore selected articles and case studies.</span></div>
+    </aside>
+  </div>
+</section>
+
+<main class="container" id="community">
+  <div class="section-heading">
+    <div><h2>Community</h2><p>Members share the conversation. Your ideas belong here.</p></div>
+    <span class="post-tag">MEMBER-LED</span>
+  </div>
+  <div class="layout">
+    <aside class="left-col">
+      <div class="panel">
+        <p class="panel-title">Explore</p>
+        <a class="side-link active" href="#community"><span class="side-ico">⌂</span> Community Feed</a>
+        <a class="side-link" href="#community" data-filter="Question"><span class="side-ico">?</span> Questions</a>
+        <a class="side-link" href="#community" data-filter="Business Idea"><span class="side-ico">✦</span> Business Ideas</a>
+        <a class="side-link" href="#community" data-filter="Experience"><span class="side-ico">▤</span> Experiences</a>
+        <a class="side-link" href="#community" data-filter="Collaboration"><span class="side-ico">↗</span> Collaboration</a>
+        <a class="side-link" href="#insights"><span class="side-ico">▣</span> Founder Insights</a>
+        <a class="side-link" href="#resources"><span class="side-ico">▧</span> Resources</a>
+      </div>
+      <div class="panel">
+        <p class="panel-title">Discussion categories</p>
+        <div class="category-list" id="categoryButtons">
+          <button class="active" data-category="">All discussions</button>
+          <button data-category="Business Ideas">Business Ideas</button>
+          <button data-category="Questions">Questions & Answers</button>
+          <button data-category="Marketing & Sales">Marketing & Sales</button>
+          <button data-category="Finance">Finance & Economics</button>
+          <button data-category="Technology">Technology</button>
+          <button data-category="Business Experiences">Business Experiences</button>
+          <button data-category="Partnerships">Partnerships & Collaboration</button>
+          <button data-category="Other">Other Discussions</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="feed-col">
+      <div class="card composer">
+        <div class="composer-top"><div class="avatar" id="composerAvatar">FG</div><div><b id="composerName">Join the conversation</b><div class="post-sub">Share an idea, ask a question or start a discussion.</div></div></div>
+        <textarea id="postContent" maxlength="3000" placeholder="What would you like to share with the business community?"></textarea>
+        <div class="composer-tools">
+          <select class="field compact" id="postType" aria-label="Post type">
+            <option value="Business Idea">Share an Idea</option>
+            <option value="Question">Ask a Question</option>
+            <option value="Experience">Share Experience</option>
+            <option value="Discussion">Start a Discussion</option>
+            <option value="Collaboration">Find Collaboration</option>
+          </select>
+          <select class="field compact" id="postCategory" aria-label="Post category">
+            <option>Business Ideas</option><option>Questions</option><option>Marketing & Sales</option><option>Finance</option><option>Technology</option><option>Business Experiences</option><option>Partnerships</option><option>Other</option>
+          </select>
+          <button class="btn" id="publishPostBtn">Publish Post</button>
+        </div>
+        <div class="post-sub" style="margin-top:9px">Please share respectful, relevant business-related content. Do not post private or sensitive information.</div>
+      </div>
+
+      <div class="feed-toolbar">
+        <div><b>Latest discussions</b><div class="post-sub">Ideas and opinions from the community</div></div>
+        <input class="field" id="postSearch" type="search" placeholder="Search discussions...">
+      </div>
+      <div id="postList" aria-live="polite"></div>
+    </section>
+
+    <aside class="right-col">
+      <div class="panel" id="insights">
+        <p class="panel-title">From the founder</p>
+        <div class="insight-card" style="padding:0">
+          <span class="label">Founder insight</span>
+          <h3>Business is built by understanding people</h3>
+          <p>A short founder article or observation can be published here. Share only what you know and identify opinions as opinions.</p>
+          <span class="post-sub">Founder content • Sample preview</span>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:13px 0">
+        <div class="insight-card" style="padding:0;margin:0">
+          <span class="label">Case study</span>
+          <h3>How businesses respond to changing customer needs</h3>
+          <p>Use case studies to discuss decisions, challenges and lessons from real companies.</p>
+          <span class="post-sub">Case studies • Sample preview</span>
+        </div>
+        <div class="notice">Founder articles are one part of Fiscora Growth. Members can publish and discuss their own ideas too.</div>
+      </div>
+      <div class="panel" id="resources">
+  <p class="panel-title">Books & Resources</p>
+
+  <h3>Business Books</h3>
+
+  <div class="resource">
+    <span class="resource-icon">📘</span>
+    <span><b>The Lean Startup</b><br>
+    <span class="post-sub">Eric Ries • Startup learning</span></span>
+  </div>
+
+  <div class="resource">
+    <span class="resource-icon">📘</span>
+    <span><b>The Psychology of Money</b><br>
+    <span class="post-sub">Morgan Housel • Financial thinking</span></span>
+  </div>
+
+  <div class="resource">
+    <span class="resource-icon">📘</span>
+    <span><b>The Personal MBA</b><br>
+    <span class="post-sub">Josh Kaufman • Business fundamentals</span></span>
+  </div>
+
+  <hr style="border:0;border-top:1px solid var(--line);margin:15px 0">
+
+  <h3>Free Online Learning</h3>
+
+  <div class="resource">
+    <span class="resource-icon">🇵🇰</span>
+    <span><b>SMEDA Pakistan</b><br>
+    <span class="post-sub">Business guides and SME support</span><br>
+    <a href="https://smeda.org/?lang=en" target="_blank" rel="noopener" style="color:var(--green);font-weight:750">Explore SMEDA →</a></span>
+  </div>
+
+  <div class="resource">
+    <span class="resource-icon">🎓</span>
+    <span><b>HubSpot Academy</b><br>
+    <span class="post-sub">Free marketing and sales courses</span><br>
+    <a href="https://academy.hubspot.com/" target="_blank" rel="noopener" style="color:var(--green);font-weight:750">Explore Courses →</a></span>
+  </div>
+
+  <div class="resource">
+    <span class="resource-icon">🎓</span>
+    <span><b>Google Skillshop</b><br>
+    <span class="post-sub">Digital marketing training</span><br>
+    <a href="https://skillshop.exceedlms.com/student/catalog" target="_blank" rel="noopener" style="color:var(--green);font-weight:750">Start Learning →</a></span>
+  </div>
+
+  <p class="post-sub" style="margin-top:12px">
+    Learning links lead to external websites.
+  </p>
+</div>
+      <div class="panel" id="re
+      <div class="panel">
+        <p class="panel-title">Community principle</p>
+        <b style="font-size:14px">No single teacher. Everyone can contribute.</b>
+        <p class="post-sub">Share experience, ask clearly, disagree respectfully and verify important claims.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="card panel" id="profile" style="margin-top:24px">
+    <div class="section-heading"><div><h2>Your community profile</h2><p>Add details so other members can understand your interests.</p></div></div>
+    <div class="composer-top"><div class="avatar" id="profileAvatar">FG</div><div><b id="profileDisplayName">Your name</b><div class="post-sub">Community member</div></div></div>
+    <div class="profile-grid">
+      <label>Your name<input class="field" id="userName" placeholder="Enter your name"></label>
+      <label>Username<input class="field" id="userUsername" placeholder="@username"></label>
+      <label>Business or project (optional)<input class="field" id="businessName" placeholder="Business / project name"></label>
+      <label>Interest / category<select class="field" id="businessCategory"><option value="">Choose an interest</option><option>Entrepreneurship</option><option>Marketing & Sales</option><option>Finance</option><option>Technology</option><option>E-commerce</option><option>Retail & Trade</option><option>Manufacturing</option><option>Services</option><option>Other</option></select></label>
+      <label>City (optional)<input class="field" id="userLocation" placeholder="Your city"></label>
+      <label>Website or social link (optional)<input class="field" id="businessLink" type="url" placeholder="https://"></label>
+    </div>
+    <label style="display:block;font-size:12px;font-weight:750;color:#475467;margin-top:12px">About you<textarea class="field" id="aboutYou" rows="3" placeholder="Tell members about your interests, experience or what you hope to discuss."></textarea></label>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="saveProfileBtn">Save Profile</button><label class="btn light" for="profilePhoto">Choose photo</label><input type="file" id="profilePhoto" accept="image/*" class="hidden"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner"><div><strong>Fiscora Growth</strong><br><span style="font-size:13px">Share ideas. Ask questions. Grow together.</span></div><div style="font-size:12px">A community for business conversations, knowledge-sharing and connections.<br>Be respectful. Verify important information. Protect your privacy.</div></div>
+</footer>
+
+<div class="modal-backdrop" id="editModal">
+  <div class="modal">
+    <div class="modal-head"><h2>Edit your post</h2><button class="close" id="closeModal">✕</button></div>
+    <textarea class="field" id="editPostText" rows="6" maxlength="3000" style="margin:16px 0"></textarea>
+    <button class="btn" id="saveEditBtn">Save changes</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const STORAGE={profile:"fiscoraProfile",posts:"fiscoraPostsV2",likes:"fiscoraLikesV2",comments:"fiscoraCommentsV2",saved:"fiscoraSavedV2"};
+const $=id=>document.getElementById(id);
+function readStore(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){toast("Browser storage is full. Remove a large photo or old data.");return false}}
+function makeId(){return "fg"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(window.__fgToast);window.__fgToast=setTimeout(()=>el.classList.remove("show"),2600)}
+let posts=readStore(STORAGE.posts,[]),likes=readStore(STORAGE.likes,{}),comments=readStore(STORAGE.comments,{}),saved=readStore(STORAGE.saved,[]);
+let profile=readStore(STORAGE.profile,{})||{},editingPostId=null,activeCategory="";
+const profileFields=["userName","userUsername","businessName","businessCategory","userLocation","businessLink","aboutYou"];
+function initials(name){return (name||"FG").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"FG"}
+function currentName(){return ($("userName").value.trim()||profile.userName||"Community Member")}
+function setAvatar(el,name,photo){el.innerHTML="";if(photo){const img=document.createElement("img");img.src=photo;img.alt="Profile";el.append(img)}else el.textContent=initials(name)}
+function updateProfileUI(){
+ const name=profile.userName||"Your name";$("profileDisplayName").textContent=name;$("composerName").textContent=profile.userName?("Posting as "+profile.userName):"Join the conversation";
+ setAvatar($("profileAvatar"),name,profile.photo);setAvatar($("composerAvatar"),name,profile.photo);
+}
+function loadProfile(){
+ profileFields.forEach(id=>{if($(id))$(id).value=profile[id]||""});updateProfileUI();
+}
+$("saveProfileBtn").addEventListener("click",()=>{
+ const next={};profileFields.forEach(id=>next[id]=$(id).value.trim());if(profile.photo)next.photo=profile.photo;
+ if(writeStore(STORAGE.profile,next)){profile=next;updateProfileUI();toast("Profile saved in this browser.");}
+});
+$("profilePhoto").addEventListener("change",e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){toast("Choose an image file.");return}
+ if(file.size>700*1024){toast("Choose an image smaller than 700 KB.");return}
+ const reader=new FileReader();reader.onload=()=>{profile.photo=reader.result;writeStore(STORAGE.profile,profile);updateProfileUI()};reader.readAsDataURL(file);
+});
+function safeText(el,text){el.textContent=text||""}
+function renderPosts(){
+ const list=$("postList");list.innerHTML="";
+ const term=$("postSearch").value.trim().toLowerCase();
+ const filtered=posts.filter(p=>(!activeCategory||p.category===activeCategory)&&(!term||[p.text,p.category,p.author,p.type].join(" ").toLowerCase().includes(term)));
+ if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.innerHTML="<b>No discussions yet</b><br>Be the first to share an idea or ask the community a question.";list.append(empty);return}
+ filtered.forEach(post=>{
+  const card=document.createElement("article");card.className="card post";
+  const head=document.createElement("div");head.className="post-head";
+  const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=initials(post.author);
+  const who=document.createElement("div");const author=document.createElement("div");author.className="post-author";safeText(author,post.author||"Community Member");
+  const sub=document.createElement("div");sub.className="post-sub";safeText(sub,new Date(post.createdAt||Date.now()).toLocaleString());
+  const type=document.createElement("div");type.className="post-type";safeText(type,post.type||"Community post");who.append(author,sub,type);
+  const tag=document.createElement("span");tag.className="post-tag";safeText(tag,post.category||"Other");head.append(avatar,who,tag);card.append(head);
+  const body=document.createElement("p");body.className="post-text";safeText(body,post.text);card.append(body);
+  const actions=document.createElement("div");actions.className="post-actions";
+  const like=document.createElement("button");like.className="action";like.textContent=(likes[post.id]?"♥ Liked":"♡ Like")+" ("+(post.likeCount||0)+")";
+  like.addEventListener("click",()=>{if(likes[post.id]){delete likes[post.id];post.likeCount=Math.max(0,(post.likeCount||0)-1)}else{likes[post.id]=true;post.likeCount=(post.likeCount||0)+1}writeStore(STORAGE.likes,likes);writeStore(STORAGE.posts,posts);renderPosts()});
+  const save=document.createElement("button");save.className="action";save.textContent=saved.includes(post.id)?"★ Saved":"☆ Save";
+  save.addEventListener("click",()=>{saved=saved.includes(post.id)?saved.filter(x=>x!==post.id):[...saved,post.id];writeStore(STORAGE.saved,saved);renderPosts();toast("Saved posts updated.")});
+  const share=document.createElement("button");share.className="action";share.textContent="↗ Share";
+  share.addEventListener("click",async()=>{const txt=post.text+"\n— "+post.author+" | Fiscora Growth";try{if(navigator.share)await navigator.share({title:"Fiscora Growth discussion",text:txt});else{await navigator.clipboard.writeText(txt);toast("Post text copied.")}}catch(e){}});
+  actions.append(like,save,share);
+  const isOwner=post.author===currentName();
+  if(isOwner){const edit=document.createElement("button");edit.className="action";edit.textContent="Edit";edit.addEventListener("click",()=>openEdit(post.id));const del=document.createElement("button");del.className="action";del.style.color="#a83242";del.textContent="Delete";del.addEventListener("click",()=>{if(!confirm("Delete this post and its comments?"))return;posts=posts.filter(x=>x.id!==post.id);delete comments[post.id];delete likes[post.id];saved=saved.filter(x=>x!==post.id);writeStore(STORAGE.posts,posts);writeStore(STORAGE.comments,comments);writeStore(STORAGE.likes,likes);writeStore(STORAGE.saved,saved);renderPosts()});actions.append(edit,del)}
+  card.append(actions);
+  const commentArea=document.createElement("div");commentArea.className="comment-area";
+  const commentHeading=document.createElement("b");commentHeading.style.fontSize="13px";safeText(commentHeading,"Comments");commentArea.append(commentHeading);
+  (comments[post.id]||[]).forEach(c=>{const row=document.createElement("div");row.className="comment";const strong=document.createElement("strong");safeText(strong,(c.author||"Member")+": ");const msg=document.createElement("span");safeText(msg,c.text);row.append(strong,msg);commentArea.append(row)});
+  const form=document.createElement("div");form.className="comment-form";const input=document.createElement("input");input.className="field";input.maxLength=1000;input.placeholder="Write a comment...";const send=document.createElement("button");send.className="btn small";send.textContent="Comment";
+  send.addEventListener("click",()=>{const text=input.value.trim();if(!text){toast("Write a comment first.");return}comments[post.id]=comments[post.id]||[];comments[post.id].push({id:makeId(),author:currentName(),text});writeStore(STORAGE.comments,comments);renderPosts()});
+  form.append(input,send);commentArea.append(form);card.append(commentArea);list.append(card);
+ });
+}
+function publishPost(){
+ const text=$("postContent").value.trim();if(!text){toast("Write something before publishing.");$("postContent").focus();return}
+ const post={id:makeId(),author:currentName(),text,category:$("postCategory").value,type:$("postType").value,createdAt:new Date().toISOString(),likeCount:0};
+ posts.unshift(post);if(writeStore(STORAGE.posts,posts)){$("postContent").value="";renderPosts();toast("Your post was published in this browser.")}
+}
+$("publishPostBtn").addEventListener("click",publishPost);
+$("postSearch").addEventListener("input",renderPosts);
+$("categoryButtons").addEventListener("click",e=>{const btn=e.target.closest("button[data-category]");if(!btn)return;activeCategory=btn.dataset.category;document.querySelectorAll("#categoryButtons button").forEach(b=>b.classList.toggle("active",b===btn));renderPosts()});
+document.querySelectorAll("[data-filter]").forEach(a=>a.addEventListener("click",()=>{const map={"Question":"Questions","Business Idea":"Business Ideas","Experience":"Business Experiences","Collaboration":"Partnerships"};activeCategory=map[a.dataset.filter]||"";document.querySelectorAll("#categoryButtons button").forEach(b=>b.classList.toggle("active",b.dataset.category===activeCategory));renderPosts()}));
+function openEdit(id){const p=posts.find(x=>x.id===id);if(!p)return;editingPostId=id;$("editPostText").value=p.text;$("editModal").classList.add("show")}
+$("closeModal").addEventListener("click",()=>$("editModal").classList.remove("show"));
+$("editModal").addEventListener("click",e=>{if(e.target===$("editModal"))$("editModal").classList.remove("show")});
+$("saveEditBtn").addEventListener("click",()=>{const p=posts.find(x=>x.id===editingPostId),text=$("editPostText").value.trim();if(!p||!text){toast("Post cannot be empty.");return}p.text=text;writeStore(STORAGE.posts,posts);$("editModal").classList.remove("show");renderPosts();toast("Post updated.")});
+$("menuToggle").addEventListener("click",()=>$("navLinks").classList.toggle("open"));
+document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>$("navLinks").classList.remove("open")));
+loadProfile();renderPosts();
+</script>
+</body>
+</html>
